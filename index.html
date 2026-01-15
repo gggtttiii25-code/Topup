@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sohag Topup Shop</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 0; text-align: center; }
+        header { background: #6200ea; color: white; padding: 20px; font-size: 24px; font-weight: bold; }
+        .container { max-width: 500px; margin: 20px auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .input-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input { width: 95%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+        .package-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px; }
+        .package { border: 2px solid #eee; padding: 10px; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+        .package:hover { border-color: #6200ea; transform: scale(1.03); }
+        .package.selected { border-color: #6200ea; background: #f3eaff; }
+        .payment-info { background: #fff3e0; padding: 15px; border-radius: 10px; margin-top: 20px; border: 1px dashed #ff9800; font-size: 14px; }
+        .order-btn { background: #25d366; color: white; padding: 15px; width: 100%; border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<header>Sohag Topup Shop</header>
+
+<div class="container">
+    <div class="input-group">
+        <label>প্লেয়ার আইডি (Player UID)</label>
+        <input type="text" id="playerId" placeholder="Enter Player UID">
+    </div>
+
+    <label>প্যাকেজ নির্বাচন করুন</label>
+    <div class="package-list" id="packageList">
+        <div class="package" onclick="selectPackage(this, '25 Diamonds', '25')">25 Diamonds<br><b>25 TK</b></div>
+        <div class="package" onclick="selectPackage(this, '45 Diamonds', '45')">45 Diamonds<br><b>45 TK</b></div>
+        <div class="package" onclick="selectPackage(this, '85 Diamonds', '85')">85 Diamonds<br><b>85 TK</b></div>
+        <div class="package" onclick="selectPackage(this, '185 Diamonds', '185')">185 Diamonds<br><b>185 TK</b></div>
+        <div class="package" onclick="selectPackage(this, '260 Diamonds', '260')">260 Diamonds<br><b>260 TK</b></div>
+        <div class="package" onclick="selectPackage(this, '480 Diamonds', '480')">480 Diamonds<br><b>480 TK</b></div>
+    </div>
+
+    <div class="payment-info">
+        পেমেন্ট পদ্ধতি: <b>বিকাশ/নগদ (Personal)</b><br>
+        নম্বর: <b>01764400693</b><br>
+        টাকা পাঠানোর পর নিচের বক্সে TrxID দিন।
+    </div>
+
+    <div class="input-group" style="margin-top: 15px;">
+        <label>ট্রানজেকশন আইডি (TrxID)</label>
+        <input type="text" id="trxId" placeholder="Enter Transaction ID">
+    </div>
+
+    <button class="order-btn" onclick="submitOrder()">WhatsApp-এ অর্ডার দিন</button>
+</div>
+
+<script>
+    let selectedPackage = "";
+    let price = "";
+
+    function selectPackage(element, name, prc) {
+        document.querySelectorAll('.package').forEach(p => p.classList.remove('selected'));
+        element.classList.add('selected');
+        selectedPackage = name;
+        price = prc;
+    }
+
+    function submitOrder() {
+        const id = document.getElementById('playerId').value;
+        const trx = document.getElementById('trxId').value;
+        const myNumber = "8801764400693"; 
+
+        if(!id || !selectedPackage || !trx) {
+            alert("অনুগ্রহ করে সব তথ্য পূরণ করুন!");
+            return;
+        }
+
+        const message = `নতুন অর্ডার!\n\nআইডি: ${id}\nপ্যাকেজ: ${selectedPackage}\nদাম: ${price} টাকা\nTrxID: ${trx}`;
+        const url = `https://wa.me/${myNumber}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
